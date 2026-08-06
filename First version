@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CR Jr Database | Carreira de Cristiano Ronaldo Jr.</title>
+<meta name="description" content="Base de dados independente dedicada à carreira do jovem futebolista Cristiano Ronaldo dos Santos Júnior: perfil, carreira, estatísticas, palmarés e valor de mercado.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://example.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="CR Jr Database | Carreira de Cristiano Ronaldo Jr.">
+<meta property="og:description" content="Base de dados não oficial dedicada à carreira do jovem futebolista Cristiano Ronaldo dos Santos Júnior.">
+<meta property="og:image" content="assets/images/og-image.svg">
+<meta property="og:locale" content="pt_PT">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#inicio" class="nav__brand">
+      <span class="nav__number">07</span>
+      <span class="nav__name">CR<em>Jr</em> Database</span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#inicio">Início</a>
+      <a href="#perfil">Perfil</a>
+      <a href="#carreira">Carreira</a>
+      <a href="#estatisticas">Estatísticas</a>
+      <a href="#palmares">Palmarés</a>
+      <a href="#mercado">Valor de Mercado</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#galeria">Galeria</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <img src="assets/icons/icon-menu.svg" alt="" class="icon-open" width="22" height="22">
+      <img src="assets/icons/icon-close.svg" alt="" class="icon-close" width="22" height="22">
+    </button>
+  </div>
+</header>
+
+<!-- Mensagem de estado (erro a carregar dados) -->
+<div id="dataError" class="data-error is-hidden" role="alert">
+  Não foi possível carregar <code>data/player.json</code>. Confirma que estás a abrir o projeto através de um
+  servidor local (por exemplo, a extensão Live Server do VS Code) e não diretamente pelo protocolo <code>file://</code>.
+</div>
+
+<main id="mainContent">
+
+  <!-- ================= HERO / PÁGINA INICIAL ================= -->
+  <section class="hero" id="inicio">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__content reveal">
+      <div class="hero__photo-wrap">
+        <img class="hero__photo" id="heroPhoto" src="assets/images/player-photo.svg" alt="Fotografia de Cristiano Ronaldo Jr." width="480" height="600">
+        <span class="hero__shirt-number" id="heroShirt">07</span>
+      </div>
+      <div class="hero__info">
+        <p class="eyebrow">Base de dados de carreira · não oficial</p>
+        <h1 class="hero__name" id="heroName">Cristiano Ronaldo <span>Jr.</span></h1>
+        <p class="hero__position" id="heroPosition">Ponta de lança</p>
+
+        <div class="hero__facts">
+          <div class="fact"><span class="fact__label">Clube</span><span class="fact__value" id="factClube">—</span></div>
+          <div class="fact"><span class="fact__label">Seleção</span><span class="fact__value" id="factSelecao">—</span></div>
+          <div class="fact"><span class="fact__label">Idade</span><span class="fact__value" id="factIdade">—</span></div>
+          <div class="fact"><span class="fact__label">Nacionalidade</span><span class="fact__value" id="factNacionalidade">—</span></div>
+          <div class="fact"><span class="fact__label">Valor de mercado</span><span class="fact__value fact__value--accent" id="factValor">—</span></div>
+          <div class="fact"><span class="fact__label">Última atualização</span><span class="fact__value" id="factUpdate">—</span></div>
+        </div>
+
+        <a href="#perfil" class="btn btn--primary">Ver perfil completo</a>
+      </div>
+    </div>
+    <div class="hero__scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ================= PERFIL ================= -->
+  <section class="section" id="perfil">
+    <div class="section__head reveal">
+      <p class="eyebrow">01 — Identidade</p>
+      <h2>Perfil</h2>
+    </div>
+
+    <div class="profile-grid reveal">
+      <div class="card profile-card">
+        <h3 class="card__title">Dados pessoais</h3>
+        <dl class="def-list" id="personalData"></dl>
+      </div>
+
+      <div class="card profile-card">
+        <h3 class="card__title">Perfil desportivo</h3>
+        <dl class="def-list" id="sportingData"></dl>
+      </div>
+
+      <div class="card profile-card profile-card--wide">
+        <h3 class="card__title">Família</h3>
+        <p class="muted" id="familyNote"></p>
+        <dl class="def-list" id="familyData"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CARREIRA ================= -->
+  <section class="section section--alt" id="carreira">
+    <div class="section__head reveal">
+      <p class="eyebrow">02 — Percurso</p>
+      <h2>Carreira</h2>
+    </div>
+    <ol class="timeline reveal" id="timeline"></ol>
+  </section>
+
+  <!-- ================= ESTATÍSTICAS ================= -->
+  <section class="section" id="estatisticas">
+    <div class="section__head reveal">
+      <p class="eyebrow">03 — Números</p>
+      <h2>Estatísticas</h2>
+    </div>
+
+    <div class="tabs reveal" id="statsTabs">
+      <button class="tab is-active" data-target="statsClubes">Clubes</button>
+      <button class="tab" data-target="statsSelecoes">Seleções</button>
+      <button class="tab" data-target="statsTotais">Totais da carreira</button>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="stats-table" id="statsClubes"></table>
+      <table class="stats-table is-hidden" id="statsSelecoes"></table>
+      <table class="stats-table is-hidden" id="statsTotais"></table>
+    </div>
+  </section>
+
+  <!-- ================= PALMARÉS ================= -->
+  <section class="section section--alt" id="palmares">
+    <div class="section__head reveal">
+      <p class="eyebrow">04 — Conquistas</p>
+      <h2>Palmarés</h2>
+    </div>
+
+    <div class="palmares-grid reveal">
+      <div class="card">
+        <h3 class="card__title"><img src="assets/icons/icon-trophy.svg" alt="" width="18" height="18"> Títulos coletivos</h3>
+        <ul class="trophy-list" id="titulosColetivos"></ul>
+      </div>
+      <div class="card">
+        <h3 class="card__title"><img src="assets/icons/icon-trophy.svg" alt="" width="18" height="18"> Troféus individuais</h3>
+        <ul class="trophy-list" id="titulosIndividuais"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VALOR DE MERCADO ================= -->
+  <section class="section" id="mercado">
+    <div class="section__head reveal">
+      <p class="eyebrow">05 — Avaliação</p>
+      <h2>Valor de mercado</h2>
+    </div>
+
+    <div class="market reveal">
+      <div class="market__summary card">
+        <span class="market__value" id="marketValue">—</span>
+        <span class="market__date" id="marketDate">Atualizado em —</span>
+        <p class="market__note" id="marketNote"></p>
+      </div>
+      <div class="market__chart card">
+        <h3 class="card__title">Evolução (dados fictícios)</h3>
+        <svg id="marketChart" viewBox="0 0 600 260" preserveAspectRatio="none" role="img" aria-label="Gráfico de evolução do valor de mercado"></svg>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="stats-table" id="marketHistory"></table>
+    </div>
+  </section>
+
+  <!-- ================= NOTÍCIAS ================= -->
+  <section class="section section--alt" id="noticias">
+    <div class="section__head reveal">
+      <p class="eyebrow">06 — Atualidade</p>
+      <h2>Notícias</h2>
+    </div>
+    <div class="news-grid reveal" id="newsGrid"></div>
+  </section>
+
+  <!-- ================= GALERIA ================= -->
+  <section class="section" id="galeria">
+    <div class="section__head reveal">
+      <p class="eyebrow">07 — Imagens</p>
+      <h2>Galeria</h2>
+    </div>
+    <div class="gallery reveal" id="gallery"></div>
+    <p class="muted gallery__note">Espaço preparado para receber futuras fotografias. As imagens atuais são marcadores de posição (placeholders locais).</p>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <p class="footer__brand">CR<em>Jr</em> Database</p>
+      <p class="muted">&copy; <span id="footerYear"></span> Projeto independente. Todos os direitos reservados aos respetivos autores do conteúdo original.</p>
+    </div>
+    <div>
+      <p class="muted" id="footerUpdate">Última atualização: —</p>
+      <p class="footer__disclaimer">
+        Este website é um projeto independente, não oficial e sem qualquer ligação ao jogador, ao Al Nassr,
+        à Federação Portuguesa de Futebol, ao Transfermarkt ou ao zerozero. Os dados apresentados servem
+        apenas fins demonstrativos e informativos.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Voltar ao topo">
+  <img src="assets/icons/icon-arrow-up.svg" alt="" width="20" height="20">
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+# CR Jr Database
+
+Base de dados web, não oficial e independente, dedicada exclusivamente à carreira
+do jovem futebolista **Cristiano Ronaldo dos Santos Júnior**. Inspirada em sites
+como Transfermarkt, Sofascore, Flashscore e zerozero — sem copiar o design de
+nenhum deles.
+
+> ⚠️ Este projeto não tem qualquer ligação oficial ao jogador, ao Al Nassr, à
+> Federação Portuguesa de Futebol, ao Transfermarkt ou ao zerozero. Os dados
+> apresentados (incluindo o valor de mercado) são estimativas e conteúdo
+> demonstrativo para fins de portefólio.
+
+## Stack
+
+100% estático — sem frameworks, sem build step, sem base de dados:
+
+- HTML5
+- CSS3
+- JavaScript ES6 (`fetch`, módulos de funções, `IntersectionObserver`)
+
+## Estrutura do projeto
+
+```
+crjr-database/
+│
+├── index.html          Estrutura da página (sem dados hardcoded)
+├── style.css            Todo o estilo visual
+├── script.js             Carrega data/player.json e gera o HTML dinamicamente
+├── README.md
+│
+├── assets/
+│   ├── images/          Fotografia do jogador, notícias, galeria, imagem OG
+│   ├── icons/            Favicon e ícones da interface (SVG)
+│   └── flags/            Bandeiras usadas no perfil (SVG)
+│
+└── data/
+    └── player.json       Fonte única de dados do jogador
+```
+
+Todo o conteúdo (perfil, carreira, estatísticas, palmarés, valor de mercado,
+notícias e galeria) é carregado a partir de `data/player.json`. **Nunca** edites
+os dados diretamente no `index.html` — atualiza apenas o JSON e a página
+reflete as alterações automaticamente.
+
+## Como correr localmente
+
+Como o `script.js` usa `fetch()` para ler `data/player.json`, o site tem de ser
+aberto através de um servidor HTTP local (não funciona abrindo o `index.html`
+diretamente com duplo-clique, protocolo `file://`).
+
+### Opção A — Live Server (Visual Studio Code)
+
+1. Abre a pasta `crjr-database/` no VS Code.
+2. Instala a extensão **Live Server** (se ainda não a tiveres).
+3. Clica com o botão direito em `index.html` → **Open with Live Server**.
+4. O site abre em `http://127.0.0.1:5500/` (ou porta semelhante).
+
+### Opção B — servidor Python (sem instalar nada extra)
+
+```bash
+cd crjr-database
+python3 -m http.server 5500
+```
+
+Depois abre `http://localhost:5500` no browser.
+
+### Opção C — servidor Node (npx, sem instalação permanente)
+
+```bash
+cd crjr-database
+npx serve .
+```
+
+## Publicar
+
+### GitHub Pages
+
+1. Cria um repositório novo e envia todo o conteúdo desta pasta para a branch `main`.
+2. Em **Settings → Pages**, escolhe a branch `main` e a pasta `/ (root)`.
+3. O site fica disponível em `https://<utilizador>.github.io/<repositorio>/`.
+
+### Vercel
+
+1. Importa o repositório em [vercel.com/new](https://vercel.com/new).
+2. Não é necessário nenhum "Build Command" — escolhe **Other** / site estático.
+3. **Output Directory**: raiz do projeto (deixa em branco ou `.`).
+4. Deploy.
+
+Por ser um site 100% estático, também funciona em Netlify, Cloudflare Pages ou
+qualquer alojamento de ficheiros estáticos.
+
+## Verificações feitas antes da entrega
+
+- [x] Todos os ficheiros referenciados no HTML/CSS/JS existem no projeto.
+- [x] Todos os caminhos são relativos (nenhum caminho absoluto de máquina local).
+- [x] Todas as imagens de exemplo (fotografia, notícias, galeria, imagem Open Graph) existem como SVG locais em `assets/images/`.
+- [x] Todos os ícones existem em `assets/icons/` e as bandeiras em `assets/flags/`.
+- [x] `data/player.json` é JSON válido e todos os campos usados pelo `script.js` estão presentes.
+- [x] Se `data/player.json` não puder ser carregado (por exemplo, ao abrir via `file://`), o site mostra um aviso claro em vez de ficar com secções em branco.
+- [x] Sem dependências externas de JavaScript ou CSS além do carregamento de tipos de letra do Google Fonts.
+
+## Atualizar dados
+
+Para adicionar uma nova época, notícia, título ou fotografia, edita apenas
+`data/player.json`:
+
+- **Nova época/estatística** → acrescenta um objeto a `statsClubs` ou `statsNational`.
+- **Nova notícia** → acrescenta um objeto a `news` (com uma imagem em `assets/images/`).
+- **Nova fotografia na galeria** → acrescenta o caminho ao array `gallery`.
+- **Novo título** → acrescenta a string a `honours.collective` ou `honours.individual`.
+- **Novo valor de mercado** → atualiza `marketValue.current`, `marketValue.updated` e acrescenta uma entrada a `marketValue.history`.
+
+## Licença de conteúdo
+
+O código deste projeto pode ser usado livremente como ponto de partida. As
+imagens incluídas são marcadores de posição gerados localmente (SVG) e devem
+ser substituídas por fotografias com os devidos direitos de utilização antes
+de uma publicação pública.
+
+/* =============================================================
+   CR Jr Database — script.js
+   Todo o conteúdo é carregado a partir de data/player.json.
+   Para atualizar o site, edita apenas esse ficheiro — nunca
+   escrevas dados diretamente no HTML.
+   ============================================================= */
+
+"use strict";
+
+const DATA_URL = "data/player.json";
+
+const FLAGS = {
+  "Portugal": "assets/flags/flag-pt.svg",
+  "Estados Unidos": "assets/flags/flag-us.svg",
+};
+
+/* ---------------------------------------------------------------
+   UTILITÁRIOS
+--------------------------------------------------------------- */
+function formatDatePT(isoDate) {
+  const d = new Date(isoDate + "T00:00:00");
+  return d.toLocaleDateString("pt-PT", { day: "2-digit", month: "long", year: "numeric" });
+}
+
+function calcAge(isoBirth) {
+  const birth = new Date(isoBirth + "T00:00:00");
+  const now = new Date();
+  let age = now.getFullYear() - birth.getFullYear();
+  const m = now.getMonth() - birth.getMonth();
+  if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) age--;
+  return age;
+}
+
+function euros(valorEmMilhoes) {
+  return valorEmMilhoes.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " M€";
+}
+
+function flagTag(country) {
+  const src = FLAGS[country];
+  return src ? `<img src="${src}" alt="Bandeira: ${country}" width="20" height="14">` : "";
+}
+
+/* ---------------------------------------------------------------
+   CARREGAMENTO DE DADOS
+--------------------------------------------------------------- */
+async function loadPlayerData() {
+  const response = await fetch(DATA_URL);
+  if (!response.ok) throw new Error(`Falha ao carregar ${DATA_URL}: HTTP ${response.status}`);
+  return response.json();
+}
+
+/* ---------------------------------------------------------------
+   HERO
+--------------------------------------------------------------- */
+function renderHero(data) {
+  const p = data.profile;
+  document.getElementById("heroPhoto").src = p.photo;
+  document.getElementById("heroShirt").textContent = p.shirtNumber;
+  document.getElementById("heroName").innerHTML = p.displayName.replace(/\s(\S+)$/, " <span>$1</span>");
+  document.getElementById("heroPosition").textContent = p.mainPosition;
+  document.getElementById("factClube").textContent = p.currentClub;
+  document.getElementById("factSelecao").textContent = p.nationalTeam;
+  document.getElementById("factIdade").textContent = calcAge(p.birthDate) + " anos";
+  document.getElementById("factNacionalidade").innerHTML = p.nationalities.map(flagTag).join(" ") + " " + p.nationalities.join(" / ");
+  document.getElementById("factValor").textContent = euros(p.marketValue);
+  document.getElementById("factUpdate").textContent = formatDatePT(data.meta.lastUpdate);
+  document.getElementById("footerUpdate").textContent = "Última atualização: " + formatDatePT(data.meta.lastUpdate);
+  document.getElementById("footerYear").textContent = new Date().getFullYear();
+}
+
+/* ---------------------------------------------------------------
+   PERFIL
+--------------------------------------------------------------- */
+function defRow(term, desc) {
+  return `<div><dt>${term}</dt><dd>${desc}</dd></div>`;
+}
+
+function renderProfile(data) {
+  const p = data.profile;
+
+  document.getElementById("personalData").innerHTML = [
+    defRow("Nome completo", p.fullName),
+    defRow("Data de nascimento", formatDatePT(p.birthDate)),
+    defRow("Local de nascimento", p.birthPlace),
+    defRow("Nacionalidades", p.nationalities.map((n) => flagTag(n) + " " + n).join(" &nbsp; ")),
+    defRow("Altura", p.height),
+    defRow("Peso", p.weight),
+    defRow("Pé preferencial", p.preferredFoot),
+  ].join("");
+
+  document.getElementById("sportingData").innerHTML = [
+    defRow("Posição principal", p.mainPosition),
+    defRow("Posições secundárias", p.secondaryPositions.join(", ")),
+    defRow("Clube atual", p.currentClub),
+    defRow("No clube desde", p.clubSince),
+    defRow("Seleção", p.nationalTeam),
+  ].join("");
+
+  document.getElementById("familyNote").textContent = p.familyNote;
+  document.getElementById("familyData").innerHTML = p.family
+    .map((f) => defRow(f.relation, f.name))
+    .join("");
+}
+
+/* ---------------------------------------------------------------
+   CARREIRA
+--------------------------------------------------------------- */
+function renderTimeline(data) {
+  document.getElementById("timeline").innerHTML = data.transfers.map((item) => `
+    <li class="timeline__item">
+      <span class="timeline__period">${item.period}</span>
+      <h3 class="timeline__title">${item.club}</h3>
+      <p class="timeline__desc">${item.desc}</p>
+    </li>
+  `).join("");
+}
+
+/* ---------------------------------------------------------------
+   ESTATÍSTICAS
+--------------------------------------------------------------- */
+const STATS_COLUMNS = [
+  { key: "season", label: "Época" },
+  { key: "team", label: "Equipa" },
+  { key: "played", label: "Jogos" },
+  { key: "started", label: "Titular" },
+  { key: "substitute", label: "Suplente utiliz." },
+  { key: "minutes", label: "Minutos" },
+  { key: "goals", label: "Golos" },
+  { key: "assists", label: "Assistências" },
+  { key: "yellow", label: "Amarelos" },
+  { key: "red", label: "Vermelhos" },
+];
+
+function buildStatsTable(rows, includeTotals = true) {
+  const thead = `<thead><tr>${STATS_COLUMNS.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead>`;
+  const tbody = `<tbody>${rows.map((r) => `<tr>${STATS_COLUMNS.map((c) => `<td>${r[c.key]}</td>`).join("")}</tr>`).join("")}</tbody>`;
+
+  let tfoot = "";
+  if (includeTotals) {
+    const sum = (key) => rows.reduce((acc, r) => acc + (typeof r[key] === "number" ? r[key] : 0), 0);
+    const totals = {
+      season: "Total", team: "—",
+      played: sum("played"), started: sum("started"), substitute: sum("substitute"),
+      minutes: sum("minutes"), goals: sum("goals"), assists: "-",
+      yellow: sum("yellow"), red: sum("red"),
+    };
+    tfoot = `<tfoot><tr>${STATS_COLUMNS.map((c) => `<td>${totals[c.key]}</td>`).join("")}</tr></tfoot>`;
+  }
+  return thead + tbody + tfoot;
+}
+
+function renderStatsTables(data) {
+  document.getElementById("statsClubes").innerHTML = buildStatsTable(data.statsClubs);
+  document.getElementById("statsSelecoes").innerHTML = buildStatsTable(data.statsNational);
+
+  const combined = {};
+  [...data.statsClubs, ...data.statsNational].forEach((r) => {
+    if (!combined[r.season]) {
+      combined[r.season] = { season: r.season, team: "Clube + Seleção", played: 0, started: 0, substitute: 0, minutes: 0, goals: 0, assists: "-", yellow: 0, red: 0 };
+    }
+    combined[r.season].played += r.played;
+    combined[r.season].started += r.started;
+    combined[r.season].substitute += r.substitute;
+    combined[r.season].minutes += r.minutes;
+    combined[r.season].goals += r.goals;
+    combined[r.season].yellow += r.yellow;
+    combined[r.season].red += r.red;
+  });
+  document.getElementById("statsTotais").innerHTML = buildStatsTable(Object.values(combined));
+}
+
+function setupStatsTabs() {
+  const tabs = document.querySelectorAll("#statsTabs .tab");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("is-active"));
+      tab.classList.add("is-active");
+      document.querySelectorAll(".stats-table").forEach((table) => table.classList.add("is-hidden"));
+      document.getElementById(tab.dataset.target).classList.remove("is-hidden");
+    });
+  });
+}
+
+/* ---------------------------------------------------------------
+   PALMARÉS
+--------------------------------------------------------------- */
+function renderHonours(data) {
+  document.getElementById("titulosColetivos").innerHTML = data.honours.collective.map((t) => `<li>${t}</li>`).join("");
+  document.getElementById("titulosIndividuais").innerHTML = data.honours.individual.map((t) => `<li>${t}</li>`).join("");
+}
+
+/* ---------------------------------------------------------------
+   VALOR DE MERCADO
+--------------------------------------------------------------- */
+function renderMarket(data) {
+  const market = data.marketValue;
+  document.getElementById("marketValue").textContent = euros(market.current);
+  document.getElementById("marketDate").textContent = "Atualizado em " + formatDatePT(market.updated);
+  document.getElementById("marketNote").innerHTML = `Nota: este valor é uma <strong>estimativa</strong>. ${market.note}`;
+
+  document.getElementById("marketHistory").innerHTML = `
+    <thead><tr><th>Data</th><th>Valor</th></tr></thead>
+    <tbody>${market.history.map((h) => `<tr><td>${formatDatePT(h.date)}</td><td>${euros(h.value)}</td></tr>`).join("")}</tbody>
+  `;
+
+  const svg = document.getElementById("marketChart");
+  const values = market.history.map((h) => h.value);
+  const max = Math.max(...values) * 1.15;
+  const min = 0;
+  const w = 600, h = 260, padX = 40, padY = 20;
+  const stepX = (w - padX * 2) / (values.length - 1);
+
+  const points = values.map((v, i) => {
+    const x = padX + i * stepX;
+    const y = h - padY - ((v - min) / (max - min)) * (h - padY * 2);
+    return [x, y];
+  });
+
+  const pathD = points.map((pt, i) => (i === 0 ? `M${pt[0]},${pt[1]}` : `L${pt[0]},${pt[1]}`)).join(" ");
+  const areaD = pathD + ` L${points[points.length - 1][0]},${h - padY} L${points[0][0]},${h - padY} Z`;
+
+  const gridLines = Array.from({ length: 4 }, (_, i) => {
+    const y = padY + (i * (h - padY * 2)) / 3;
+    return `<line x1="${padX}" y1="${y}" x2="${w - padX}" y2="${y}" stroke="#223262" stroke-width="1" />`;
+  }).join("");
+
+  const dots = points.map((pt, i) => `
+    <circle cx="${pt[0]}" cy="${pt[1]}" r="4" fill="#3b7bf6" stroke="#080e22" stroke-width="2">
+      <title>${formatDatePT(market.history[i].date)} — ${euros(values[i])}</title>
+    </circle>
+  `).join("");
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3b7bf6" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="#3b7bf6" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    ${gridLines}
+    <path d="${areaD}" fill="url(#areaFill)" />
+    <path d="${pathD}" fill="none" stroke="#7ea8ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+    ${dots}
+  `;
+}
+
+/* ---------------------------------------------------------------
+   NOTÍCIAS
+--------------------------------------------------------------- */
+function renderNews(data) {
+  document.getElementById("newsGrid").innerHTML = data.news.map((n) => `
+    <article class="news-card">
+      <img src="${n.image}" alt="${n.title}" loading="lazy" width="480" height="300">
+      <div class="news-card__body">
+        <span class="news-card__date">${formatDatePT(n.date)}</span>
+        <h3 class="news-card__title">${n.title}</h3>
+        <p class="news-card__desc">${n.desc}</p>
+        <a class="news-card__link" href="${n.link}">Ler mais →</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+/* ---------------------------------------------------------------
+   GALERIA
+--------------------------------------------------------------- */
+function renderGallery(data) {
+  document.getElementById("gallery").innerHTML = data.gallery.map((src, i) => `
+    <div class="gallery__item">
+      <img src="${src}" alt="Fotografia ${i + 1} da galeria" loading="lazy" width="400" height="400">
+    </div>
+  `).join("");
+}
+
+/* ---------------------------------------------------------------
+   NAVEGAÇÃO RESPONSIVA
+--------------------------------------------------------------- */
+function setupNav() {
+  const toggle = document.getElementById("navToggle");
+  const links = document.getElementById("navLinks");
+
+  toggle.addEventListener("click", () => {
+    const isOpen = links.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  links.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => {
+      links.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+/* ---------------------------------------------------------------
+   BOTÃO VOLTAR AO TOPO
+--------------------------------------------------------------- */
+function setupToTop() {
+  const btn = document.getElementById("toTop");
+  window.addEventListener("scroll", () => {
+    btn.classList.toggle("is-visible", window.scrollY > 600);
+  });
+  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
+/* ---------------------------------------------------------------
+   ANIMAÇÕES AO FAZER SCROLL
+--------------------------------------------------------------- */
+function setupScrollReveal() {
+  const items = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach((item) => observer.observe(item));
+}
+
+/* ---------------------------------------------------------------
+   INICIALIZAÇÃO
+--------------------------------------------------------------- */
+async function init() {
+  setupNav();
+  setupToTop();
+
+  try {
+    const data = await loadPlayerData();
+
+    renderHero(data);
+    renderProfile(data);
+    renderTimeline(data);
+    renderStatsTables(data);
+    setupStatsTabs();
+    renderHonours(data);
+    renderMarket(data);
+    renderNews(data);
+    renderGallery(data);
+
+    setupScrollReveal();
+  } catch (err) {
+    // Mostra um aviso claro em vez de deixar a página com secções vazias.
+    console.error("[CR Jr Database] Erro ao carregar os dados do jogador:", err);
+    document.getElementById("dataError").classList.remove("is-hidden");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
+
+/* =============================================================
+   CR Jr Database
+   Tokens: fundo #080e22, superfície #111c3f, contorno #223262,
+   destaque #3b7bf6, destaque secundário #7ea8ff, texto #f5f7fb
+   Tipografia: Barlow Condensed (display) + Inter (corpo) + JetBrains Mono (dados)
+   ============================================================= */
+
+:root {
+  --bg: #080e22;
+  --bg-alt: #0c1530;
+  --surface: #111c3f;
+  --surface-2: #16234a;
+  --outline: #223262;
+  --text: #f5f7fb;
+  --text-muted: #9aa7c7;
+  --accent: #3b7bf6;
+  --accent-2: #7ea8ff;
+  --accent-soft: rgba(59, 123, 246, 0.14);
+  --gold: #e8b84b;
+  --danger: #e5484d;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 8px 20px -12px rgba(0, 0, 0, 0.5);
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --nav-h: 72px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol, dl { margin: 0; padding: 0; list-style: none; }
+.muted { color: var(--text-muted); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin: 0 0 0.6rem;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.01em; margin: 0; }
+
+/* ================= DATA ERROR BANNER ================= */
+.data-error {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  z-index: 99;
+  background: #3a1418;
+  border-bottom: 1px solid var(--danger);
+  color: #ffd7d8;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 10px 20px;
+}
+.data-error.is-hidden { display: none; }
+.data-error code { background: rgba(0,0,0,0.25); padding: 1px 6px; border-radius: 4px; }
+
+/* ================= NAV ================= */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--nav-h);
+  z-index: 100;
+  background: rgba(8, 14, 34, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--outline);
+}
+
+.nav__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.nav__number {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.nav__name em { color: var(--accent-2); font-style: normal; }
+
+.nav__links { display: flex; gap: 26px; }
+
+.nav__links a {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+
+.nav__links a:hover, .nav__links a:focus-visible { color: var(--text); }
+
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -2px;
+  height: 2px;
+  background: var(--accent);
+  transition: right 0.25s ease;
+}
+.nav__links a:hover::after, .nav__links a:focus-visible::after { right: 0; }
+
+.nav__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.nav__toggle .icon-close { display: none; }
+.nav__toggle[aria-expanded="true"] .icon-open { display: none; }
+.nav__toggle[aria-expanded="true"] .icon-close { display: block; }
+
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+/* ================= BUTTONS ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--accent), #2a5fd0);
+  color: #fff;
+  box-shadow: 0 12px 28px -12px rgba(59, 123, 246, 0.65);
+}
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(59, 123, 246, 0.8); }
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-h) + 40px) 24px 80px;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 80% 10%, rgba(59, 123, 246, 0.22), transparent 60%),
+    radial-gradient(40% 40% at 10% 90%, rgba(126, 168, 255, 0.12), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
+  z-index: -1;
+}
+
+.hero__content {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 56px;
+  align-items: center;
+  width: 100%;
+}
+
+.hero__photo-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--outline);
+}
+
+.hero__photo { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+
+.hero__shirt-number {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--accent-2);
+  background: rgba(8, 14, 34, 0.7);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  line-height: 1.2;
+}
+
+.hero__position { font-family: var(--font-mono); color: var(--accent-2); margin: 6px 0 22px; font-size: 0.95rem; }
+.hero__name { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 0.98; }
+.hero__name span { color: var(--accent-2); }
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 28px 0 34px;
+}
+
+.fact { display: flex; flex-direction: column; gap: 4px; border-left: 2px solid var(--outline); padding-left: 12px; }
+.fact__label { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.fact__value { font-weight: 600; font-size: 1rem; }
+.fact__value--accent { color: var(--accent-2); }
+
+.hero__scroll-cue { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); }
+.hero__scroll-cue span {
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(var(--accent-2), transparent);
+  animation: scrollcue 1.8s ease-in-out infinite;
+}
+@keyframes scrollcue {
+  0% { transform: scaleY(0.2); transform-origin: top; opacity: 0.3; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  100% { transform: scaleY(0.2); transform-origin: bottom; opacity: 0.3; }
+}
+
+/* ================= SECTIONS ================= */
+.section { padding: 100px 24px; max-width: 1180px; margin: 0 auto; }
+.section--alt { background: var(--bg-alt); max-width: none; }
+.section--alt > * { max-width: 1180px; margin-left: auto; margin-right: auto; }
+.section__head { margin-bottom: 44px; }
+.section__head h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* ================= CARDS ================= */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+  color: var(--accent-2);
+}
+
+/* ================= PROFILE ================= */
+.profile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.profile-card--wide { grid-column: 1 / -1; }
+
+.def-list div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--outline);
+}
+.def-list div:last-child { border-bottom: none; }
+.def-list dt { color: var(--text-muted); font-size: 0.9rem; }
+.def-list dd { margin: 0; font-weight: 600; text-align: right; display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.def-list dd img { border-radius: 2px; }
+
+/* ================= TIMELINE ================= */
+.timeline { position: relative; max-width: 780px; margin: 0 auto; padding-left: 34px; border-left: 2px solid var(--outline); }
+.timeline__item { position: relative; padding: 0 0 40px 28px; }
+.timeline__item:last-child { padding-bottom: 0; }
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -43px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 2px solid var(--accent);
+}
+.timeline__period { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-2); letter-spacing: 0.04em; }
+.timeline__title { font-family: var(--font-display); font-size: 1.5rem; margin: 4px 0 6px; }
+.timeline__desc { color: var(--text-muted); font-size: 0.92rem; }
+
+/* ================= TABS + TABLES ================= */
+.tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+.tab {
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  color: var(--text-muted);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tab.is-active, .tab:hover { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+
+.table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--outline); }
+.stats-table { width: 100%; border-collapse: collapse; min-width: 720px; font-family: var(--font-mono); font-size: 0.85rem; }
+.stats-table.is-hidden { display: none; }
+.stats-table th, .stats-table td { padding: 14px 16px; text-align: left; white-space: nowrap; }
+.stats-table thead { background: var(--surface-2); color: var(--accent-2); text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.06em; }
+.stats-table tbody tr { border-top: 1px solid var(--outline); background: var(--surface); }
+.stats-table tbody tr:nth-child(even) { background: var(--bg-alt); }
+.stats-table tfoot td { border-top: 2px solid var(--accent); background: var(--surface-2); font-weight: 700; color: var(--text); }
+
+/* ================= PALMARÉS ================= */
+.palmares-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.trophy-list li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed var(--outline); }
+.trophy-list li:last-child { border-bottom: none; }
+.trophy-list li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 10px; height: 10px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ================= MARKET VALUE ================= */
+.market { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin-bottom: 28px; }
+.market__summary { display: flex; flex-direction: column; gap: 14px; }
+.market__value { font-family: var(--font-display); font-size: 3rem; color: var(--accent-2); }
+.market__date { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+.market__note { font-size: 0.85rem; color: var(--text-muted); }
+.market__chart svg { width: 100%; height: 240px; }
+
+/* ================= NEWS ================= */
+.news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.news-card {
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.news-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.news-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.news-card__body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.news-card__date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-2); text-transform: uppercase; }
+.news-card__title { font-family: var(--font-display); font-size: 1.3rem; }
+.news-card__desc { color: var(--text-muted); font-size: 0.9rem; flex: 1; }
+.news-card__link { align-self: flex-start; font-size: 0.85rem; font-weight: 600; color: var(--accent-2); border-bottom: 1px solid transparent; transition: border-color 0.2s ease; }
+.news-card__link:hover { border-color: var(--accent-2); }
+
+/* ================= GALLERY ================= */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.gallery__item {
+  aspect-ratio: 1/1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--outline);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+}
+.gallery__item img { width: 100%; height: 100%; object-fit: cover; }
+.gallery__note { margin-top: 18px; font-size: 0.85rem; }
+
+/* ================= FOOTER ================= */
+.footer { background: var(--bg-alt); border-top: 1px solid var(--outline); padding: 48px 24px; }
+.footer__inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px; }
+.footer__brand { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 6px; }
+.footer__brand em { color: var(--accent-2); font-style: normal; }
+.footer__disclaimer { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; margin-top: 8px; }
+
+/* ================= TO TOP ================= */
+.to-top {
+  position: fixed;
+  right: 20px; bottom: 20px;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 12px 24px -10px rgba(59, 123, 246, 0.7);
+  z-index: 90;
+}
+.to-top.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .hero__content { grid-template-columns: 1fr; }
+  .hero__photo-wrap { max-width: 280px; margin: 0 auto; }
+  .profile-grid { grid-template-columns: 1fr; }
+  .palmares-grid { grid-template-columns: 1fr; }
+  .market { grid-template-columns: 1fr; }
+  .footer__inner { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .nav__links {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0; right: 0;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--outline);
+    flex-direction: column;
+    padding: 12px 24px 20px;
+    gap: 4px;
+    transform: translateY(-120%);
+    transition: transform 0.3s ease;
+  }
+  .nav__links.is-open { transform: translateY(0); }
+  .nav__links a { padding: 10px 0; border-bottom: 1px solid var(--outline); }
+  .nav__toggle { display: flex; }
+  .hero__facts { grid-template-columns: repeat(2, 1fr); }
+  .section { padding: 70px 20px; }
+}
+
+@media (max-width: 480px) {
+  .hero__facts { grid-template-columns: 1fr 1fr; }
+  .hero__name { font-size: 2.4rem; }
+}
