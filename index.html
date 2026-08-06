@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CR Jr Database | Carreira de Cristiano Ronaldo Jr.</title>
+<meta name="description" content="Base de dados independente dedicada à carreira do jovem futebolista Cristiano Ronaldo dos Santos Júnior: perfil, carreira, estatísticas, palmarés e valor de mercado.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://example.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="CR Jr Database | Carreira de Cristiano Ronaldo Jr.">
+<meta property="og:description" content="Base de dados não oficial dedicada à carreira do jovem futebolista Cristiano Ronaldo dos Santos Júnior.">
+<meta property="og:image" content="assets/images/og-image.svg">
+<meta property="og:locale" content="pt_PT">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#inicio" class="nav__brand">
+      <span class="nav__number">07</span>
+      <span class="nav__name">CR<em>Jr</em> Database</span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#inicio">Início</a>
+      <a href="#perfil">Perfil</a>
+      <a href="#carreira">Carreira</a>
+      <a href="#estatisticas">Estatísticas</a>
+      <a href="#palmares">Palmarés</a>
+      <a href="#mercado">Valor de Mercado</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#galeria">Galeria</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <img src="assets/icons/icon-menu.svg" alt="" class="icon-open" width="22" height="22">
+      <img src="assets/icons/icon-close.svg" alt="" class="icon-close" width="22" height="22">
+    </button>
+  </div>
+</header>
+
+<!-- Mensagem de estado (erro a carregar dados) -->
+<div id="dataError" class="data-error is-hidden" role="alert">
+  Não foi possível carregar <code>data/player.json</code>. Confirma que estás a abrir o projeto através de um
+  servidor local (por exemplo, a extensão Live Server do VS Code) e não diretamente pelo protocolo <code>file://</code>.
+</div>
+
+<main id="mainContent">
+
+  <!-- ================= HERO / PÁGINA INICIAL ================= -->
+  <section class="hero" id="inicio">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__content reveal">
+      <div class="hero__photo-wrap">
+        <img class="hero__photo" id="heroPhoto" src="assets/images/player-photo.svg" alt="Fotografia de Cristiano Ronaldo Jr." width="480" height="600">
+        <span class="hero__shirt-number" id="heroShirt">07</span>
+      </div>
+      <div class="hero__info">
+        <p class="eyebrow">Base de dados de carreira · não oficial</p>
+        <h1 class="hero__name" id="heroName">Cristiano Ronaldo <span>Jr.</span></h1>
+        <p class="hero__position" id="heroPosition">Ponta de lança</p>
+
+        <div class="hero__facts">
+          <div class="fact"><span class="fact__label">Clube</span><span class="fact__value" id="factClube">—</span></div>
+          <div class="fact"><span class="fact__label">Seleção</span><span class="fact__value" id="factSelecao">—</span></div>
+          <div class="fact"><span class="fact__label">Idade</span><span class="fact__value" id="factIdade">—</span></div>
+          <div class="fact"><span class="fact__label">Nacionalidade</span><span class="fact__value" id="factNacionalidade">—</span></div>
+          <div class="fact"><span class="fact__label">Valor de mercado</span><span class="fact__value fact__value--accent" id="factValor">—</span></div>
+          <div class="fact"><span class="fact__label">Última atualização</span><span class="fact__value" id="factUpdate">—</span></div>
+        </div>
+
+        <a href="#perfil" class="btn btn--primary">Ver perfil completo</a>
+      </div>
+    </div>
+    <div class="hero__scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ================= PERFIL ================= -->
+  <section class="section" id="perfil">
+    <div class="section__head reveal">
+      <p class="eyebrow">01 — Identidade</p>
+      <h2>Perfil</h2>
+    </div>
+
+    <div class="profile-grid reveal">
+      <div class="card profile-card">
+        <h3 class="card__title">Dados pessoais</h3>
+        <dl class="def-list" id="personalData"></dl>
+      </div>
+
+      <div class="card profile-card">
+        <h3 class="card__title">Perfil desportivo</h3>
+        <dl class="def-list" id="sportingData"></dl>
+      </div>
+
+      <div class="card profile-card profile-card--wide">
+        <h3 class="card__title">Família</h3>
+        <p class="muted" id="familyNote"></p>
+        <dl class="def-list" id="familyData"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CARREIRA ================= -->
+  <section class="section section--alt" id="carreira">
+    <div class="section__head reveal">
+      <p class="eyebrow">02 — Percurso</p>
+      <h2>Carreira</h2>
+    </div>
+    <ol class="timeline reveal" id="timeline"></ol>
+  </section>
+
+  <!-- ================= ESTATÍSTICAS ================= -->
+  <section class="section" id="estatisticas">
+    <div class="section__head reveal">
+      <p class="eyebrow">03 — Números</p>
+      <h2>Estatísticas</h2>
+    </div>
+
+    <div class="tabs reveal" id="statsTabs">
+      <button class="tab is-active" data-target="statsClubes">Clubes</button>
+      <button class="tab" data-target="statsSelecoes">Seleções</button>
+      <button class="tab" data-target="statsTotais">Totais da carreira</button>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="stats-table" id="statsClubes"></table>
+      <table class="stats-table is-hidden" id="statsSelecoes"></table>
+      <table class="stats-table is-hidden" id="statsTotais"></table>
+    </div>
+  </section>
+
+  <!-- ================= PALMARÉS ================= -->
+  <section class="section section--alt" id="palmares">
+    <div class="section__head reveal">
+      <p class="eyebrow">04 — Conquistas</p>
+      <h2>Palmarés</h2>
+    </div>
+
+    <div class="palmares-grid reveal">
+      <div class="card">
+        <h3 class="card__title"><img src="assets/icons/icon-trophy.svg" alt="" width="18" height="18"> Títulos coletivos</h3>
+        <ul class="trophy-list" id="titulosColetivos"></ul>
+      </div>
+      <div class="card">
+        <h3 class="card__title"><img src="assets/icons/icon-trophy.svg" alt="" width="18" height="18"> Troféus individuais</h3>
+        <ul class="trophy-list" id="titulosIndividuais"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VALOR DE MERCADO ================= -->
+  <section class="section" id="mercado">
+    <div class="section__head reveal">
+      <p class="eyebrow">05 — Avaliação</p>
+      <h2>Valor de mercado</h2>
+    </div>
+
+    <div class="market reveal">
+      <div class="market__summary card">
+        <span class="market__value" id="marketValue">—</span>
+        <span class="market__date" id="marketDate">Atualizado em —</span>
+        <p class="market__note" id="marketNote"></p>
+      </div>
+      <div class="market__chart card">
+        <h3 class="card__title">Evolução (dados fictícios)</h3>
+        <svg id="marketChart" viewBox="0 0 600 260" preserveAspectRatio="none" role="img" aria-label="Gráfico de evolução do valor de mercado"></svg>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="stats-table" id="marketHistory"></table>
+    </div>
+  </section>
+
+  <!-- ================= NOTÍCIAS ================= -->
+  <section class="section section--alt" id="noticias">
+    <div class="section__head reveal">
+      <p class="eyebrow">06 — Atualidade</p>
+      <h2>Notícias</h2>
+    </div>
+    <div class="news-grid reveal" id="newsGrid"></div>
+  </section>
+
+  <!-- ================= GALERIA ================= -->
+  <section class="section" id="galeria">
+    <div class="section__head reveal">
+      <p class="eyebrow">07 — Imagens</p>
+      <h2>Galeria</h2>
+    </div>
+    <div class="gallery reveal" id="gallery"></div>
+    <p class="muted gallery__note">Espaço preparado para receber futuras fotografias. As imagens atuais são marcadores de posição (placeholders locais).</p>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <p class="footer__brand">CR<em>Jr</em> Database</p>
+      <p class="muted">&copy; <span id="footerYear"></span> Projeto independente. Todos os direitos reservados aos respetivos autores do conteúdo original.</p>
+    </div>
+    <div>
+      <p class="muted" id="footerUpdate">Última atualização: —</p>
+      <p class="footer__disclaimer">
+        Este website é um projeto independente, não oficial e sem qualquer ligação ao jogador, ao Al Nassr,
+        à Federação Portuguesa de Futebol, ao Transfermarkt ou ao zerozero. Os dados apresentados servem
+        apenas fins demonstrativos e informativos.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Voltar ao topo">
+  <img src="assets/icons/icon-arrow-up.svg" alt="" width="20" height="20">
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
