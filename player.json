@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "lastUpdate": "2026-08-05",
+    "siteName": "CR Jr Database"
+  },
+
+  "profile": {
+    "fullName": "Cristiano Ronaldo dos Santos Júnior",
+    "displayName": "Cristiano Ronaldo Jr.",
+    "birthDate": "2010-06-17",
+    "birthPlace": "La Mesa, Califórnia, Estados Unidos",
+    "nationalities": ["Portugal", "Estados Unidos"],
+    "height": "1,90 m",
+    "weight": "72 kg",
+    "preferredFoot": "Direito",
+    "mainPosition": "Ponta de lança",
+    "secondaryPositions": ["Extremo esquerdo", "Extremo direito"],
+    "currentClub": "Al Nassr Sub-17",
+    "clubSince": "Outubro de 2023",
+    "nationalTeam": "Portugal Sub-16",
+    "marketValue": 1.2,
+    "photo": "assets/images/player-photo.svg",
+    "shirtNumber": "07",
+    "family": [
+      { "relation": "Pai", "name": "Cristiano Ronaldo dos Santos Aveiro, futebolista profissional" },
+      { "relation": "Avó paterna", "name": "Dolores Aveiro" },
+      { "relation": "Irmãos", "name": "Eva Maria, Mateo, Alana Martina (por parte de pai)" },
+      { "relation": "Madrasta", "name": "Georgina Rodríguez" }
+    ],
+    "familyNote": "Informação pública e amplamente divulgada nos meios de comunicação social."
+  },
+
+  "transfers": [
+    { "period": "2018 — 2021", "club": "Juventus Academy", "desc": "Formação nos escalões jovens da Juventus, em Turim, Itália." },
+    { "period": "2021 — 2023", "club": "Manchester United Academy", "desc": "Passagem pela academia do Manchester United, em Inglaterra." },
+    { "period": "2023 — presente", "club": "Al Nassr Academy", "desc": "Atualmente integrado nos escalões de formação do Al Nassr, na Arábia Saudita." },
+    { "period": "Seleção", "club": "Portugal Sub-15", "desc": "Primeiras convocatórias para a seleção portuguesa de sub-15." },
+    { "period": "Seleção", "club": "Portugal Sub-16", "desc": "Integração no escalão de sub-16 da seleção portuguesa." }
+  ],
+
+  "statsClubs": [
+    { "season": "2024/25", "team": "Al Nassr U15", "played": 17, "started": 17, "substitute": 0, "minutes": 1530, "goals": 8, "assists": "-", "yellow": 0, "red": 0 },
+    { "season": "2025/26", "team": "Al Nassr U16", "played": 18, "started": 17, "substitute": 1, "minutes": 1546, "goals": 7, "assists": "-", "yellow": 2, "red": 0 }
+  ],
+
+  "statsNational": [
+    { "season": "2024/25", "team": "Portugal U15", "played": 4, "started": 2, "substitute": 2, "minutes": 166, "goals": 2, "assists": "-", "yellow": 0, "red": 0 },
+    { "season": "2025/26", "team": "Portugal U16", "played": 9, "started": 4, "substitute": 5, "minutes": 367, "goals": 3, "assists": "-", "yellow": 1, "red": 0 }
+  ],
+
+  "honours": {
+    "collective": [
+      "Campeonato Saudita Sub-13 (2023/24)",
+      "Torneio Internacional Vlatko Marković Sub-15 (2025)",
+      "Football Federations Cup Sub-16 (2025/26)",
+      "Torneio Internacional do Algarve Sub-16 (2026)"
+    ],
+    "individual": [
+      "Melhor marcador do Torneio Internacional do Marítimo Centennial 71 Sub-9 (2019)"
+    ]
+  },
+
+  "marketValue": {
+    "current": 1.2,
+    "updated": "2026-08-05",
+    "note": "Este valor é uma estimativa baseada numa metodologia inspirada na do Transfermarkt e não corresponde a um valor oficial ou negociado.",
+    "history": [
+      { "date": "2023-10-01", "value": 0.30 },
+      { "date": "2024-04-01", "value": 0.50 },
+      { "date": "2024-10-01", "value": 0.75 },
+      { "date": "2025-04-01", "value": 0.90 },
+      { "date": "2025-10-01", "value": 1.05 },
+      { "date": "2026-08-05", "value": 1.20 }
+    ]
+  },
+
+  "news": [
+    {
+      "image": "assets/images/news-1.svg",
+      "date": "2026-07-20",
+      "title": "Bom início de época sub-16 no Al Nassr",
+      "desc": "Jovem avançado tem somado golos e assistências nos primeiros jogos da temporada.",
+      "link": "#"
+    },
+    {
+      "image": "assets/images/news-2.svg",
+      "date": "2026-05-12",
+      "title": "Convocado novamente para Portugal Sub-16",
+      "desc": "Federação Portuguesa de Futebol volta a chamar o jogador para um estágio de preparação.",
+      "link": "#"
+    },
+    {
+      "image": "assets/images/news-3.svg",
+      "date": "2026-02-08",
+      "title": "Torneio Internacional do Algarve: título conquistado",
+      "desc": "Equipa sub-16 venceu a competição, com participação ativa do jogador ao longo do torneio.",
+      "link": "#"
+    }
+  ],
+
+  "gallery": [
+    "assets/images/gallery-1.svg",
+    "assets/images/gallery-2.svg",
+    "assets/images/gallery-3.svg",
+    "assets/images/gallery-4.svg"
+  ]
+}
